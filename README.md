@@ -10,12 +10,32 @@
   </picture>
 </a>
 
-<!-- ─────────────────────  EXTRA PINS (GitHub caps native pins at 6)  ───────────────────── -->
+<!-- ─────────────────────  FLUTTER PACKAGES (extra pins: GitHub caps native pins at 6)  ───────────────────── -->
 
+### [Flutter packages on pub.dev](https://pub.dev/publishers/devfrs.com/packages)
+
+<a href="https://github.com/Franklyn-R-Silva/tidy_imports">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=tidy_imports&theme=github_dark">
+    <img alt="tidy_imports" src="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=tidy_imports">
+  </picture>
+</a>
 <a href="https://github.com/Franklyn-R-Silva/supabase_realtime_push">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=supabase_realtime_push&theme=github_dark">
     <img alt="supabase_realtime_push" src="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=supabase_realtime_push">
+  </picture>
+</a>
+<a href="https://github.com/Franklyn-R-Silva/mosaic_grid">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=mosaic_grid&theme=github_dark">
+    <img alt="mosaic_grid" src="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=mosaic_grid">
+  </picture>
+</a>
+<a href="https://github.com/Franklyn-R-Silva/drawer_rail">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=drawer_rail&theme=github_dark">
+    <img alt="drawer_rail" src="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=drawer_rail">
   </picture>
 </a>
 
