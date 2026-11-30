@@ -10,6 +10,7 @@ Requires: Pillow  ->  py -m pip install pillow
 """
 from PIL import Image, ImageOps, ImageEnhance
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "assets", "portrait.png")   # source photo
@@ -41,8 +42,8 @@ DATA = {
     "Database": "PostgreSQL, MySQL, Oracle",
     "Mail":     "franklyn.dev.mobile@gmail.com",
     "Portfolio":"devfrs.com",
-    "LinkedIn": "franklyn-r-silva",
-    "Instagram":"@franklynrsilva",
+    "LinkedIn": "franklyn-roberto-dev",
+    "Instagram":"@dev_franklyn_r.s",
     "WhatsApp": "+55 82 99991-5558",
     "Github":   "Franklyn-R-Silva",
 }
@@ -157,7 +158,8 @@ def fetch_github(user):
         langs = [(l, round(b / tot * 100)) for l, b in by.most_common(5)]
         repos_count = len(own) if pat else prof.get("public_repos")
         # top repos by stars, most recent push, account age
-        top = sorted(own, key=lambda x: x.get("stargazers_count", 0), reverse=True)[:3]
+        top = sorted((x for x in own if x["name"].lower() != user.lower()),   # skip this profile repo
+                     key=lambda x: (x.get("stargazers_count", 0), x.get("pushed_at") or ""), reverse=True)[:3]
         top_repos = [(x["name"][:17], x.get("stargazers_count", 0), x.get("language") or "") for x in top]
         pushes = [x.get("pushed_at") for x in own if x.get("pushed_at")]
         last_push = _ago(max(pushes)) if pushes else ""
@@ -172,7 +174,8 @@ def fetch_github(user):
                     repos=repos_count, stars=stars, forks=forks, prs=prs, issues=iss,
                     langs=langs, private=bool(pat), top_repos=top_repos,
                     last_push=last_push, joined=joined, age=age)
-    except Exception:
+    except Exception as e:
+        print(f"fetch_github failed, metrics omitted: {e!r}", file=sys.stderr)
         return None
 
 # ---- WakaTime coding hours per language (optional; needs WAKATIME_API_KEY secret) ----
@@ -278,10 +281,10 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 # ------------------------------------------------------------------ layout
-L_X, L_Y, L_W, L_H = 14, 26, 488, 479      # top-left panel (VISUAL.MAP)
-R_X, R_Y, R_W, R_H = 508, 10, 655, 495     # top-right panel (SYSTEM.INFO)
+L_X, L_Y, L_W, L_H = 14, 10, 488, 500      # top-left panel (VISUAL.MAP)
+R_X, R_Y, R_W, R_H = 508, 10, 655, 500     # top-right panel (SYSTEM.INFO)
 M_X, M_Y, M_W, M_H = 14, 532, 1149, 184    # 3rd card (SYSTEM.METRICS), full width
-N_X, N_Y, N_W, N_H = 14, M_Y + M_H + 16, 1149, 172   # 4th card (GIT.ACTIVITY)
+N_X, N_Y, N_W, N_H = 14, M_Y + M_H + 16, 1149, 204   # 4th card (GIT.ACTIVITY)
 CANVAS_H = 38 + N_Y + N_H + 14             # dynamic overall canvas height
 
 LINES = [
@@ -311,7 +314,7 @@ LINES = [
 ]
 
 VALUE_COL = 33
-TX, TY0, TSTEP = 520, 40, 19
+TX, TY0, TSTEP = 520, 56, 19
 
 def build_line_tspans(kind, parts, y):
     if kind == "head":
@@ -465,7 +468,7 @@ def render_activity(p, begin):
     if HEAT:
         weeks = HEAT[-53:]
         mx = max((max(w) for w in weeks), default=1) or 1
-        hx, hy = N_X + 26, N_Y + 58
+        hx, hy = N_X + 26, N_Y + 70
         cells = []
         for i, w in enumerate(weeks):    # one <g> per week column -> wave reveal
             rects = "".join(
@@ -480,17 +483,17 @@ def render_activity(p, begin):
         for k in range(5):
             leg += f'<rect x="{hx + 32 + k*13}" y="{ly - 9}" width="10" height="10" rx="2" fill="{heat[k]}"/>'
         leg += f'<text x="{hx + 32 + 5*13 + 6}" y="{ly}" class="mcc" style="font-size:11px">more</text>'
-        hm = (f'<text x="{N_X + 26}" y="{N_Y + 42}" class="mhead">CONTRIBUTION MATRIX · 1 YEAR</text>'
+        hm = (f'<text x="{N_X + 26}" y="{N_Y + 56}" class="mhead">CONTRIBUTION MATRIX · 1 YEAR</text>'
               + "".join(cells) + leg)
     # --- top repos + activity (right) ---
     rx = N_X + 720
     right = ""
     if GH and GH.get("top_repos"):
-        right += f'<text x="{rx}" y="{N_Y + 42}" class="mhead">TOP REPOS</text>'
+        right += f'<text x="{rx}" y="{N_Y + 56}" class="mhead">TOP REPOS</text>'
         for k, (name, stars, langn) in enumerate(GH["top_repos"]):
             meta = f'{stars}★' + (f' {langn}' if langn else "")
             dots = "." * max(2, 20 - len(name))
-            right += (f'<text x="{rx}" y="{N_Y + 64 + k*20}"><tspan class="mkey">{esc(name)}</tspan>'
+            right += (f'<text x="{rx}" y="{N_Y + 80 + k*20}"><tspan class="mkey">{esc(name)}</tspan>'
                       f'<tspan class="mcc"> {dots} </tspan><tspan class="mval">{esc(meta)}</tspan></text>')
     if GH:
         rows = []
@@ -499,10 +502,10 @@ def render_activity(p, begin):
         if GH.get("joined"):
             rows.append(("on GitHub", f'since {GH["joined"]} · {GH["age"]}y'))
         if rows:
-            right += f'<text x="{rx}" y="{N_Y + 128}" class="mhead">ACTIVITY</text>'
+            right += f'<text x="{rx}" y="{N_Y + 146}" class="mhead">ACTIVITY</text>'
             for k, (labn, val) in enumerate(rows):
                 dots = "." * max(2, 12 - len(labn))
-                right += (f'<text x="{rx}" y="{N_Y + 148 + k*18}"><tspan class="mkey">{esc(labn)}</tspan>'
+                right += (f'<text x="{rx}" y="{N_Y + 166 + k*18}"><tspan class="mkey">{esc(labn)}</tspan>'
                           f'<tspan class="mcc"> {dots} </tspan><tspan class="mval">{esc(val)}</tspan></text>')
     return (f'<g opacity="0">'
             f'<rect x="{N_X}" y="{N_Y}" width="{N_W}" height="{N_H}" rx="14" fill="{p["bg0"]}" '
@@ -668,8 +671,8 @@ def build_svg(theme, ascii_lines):
 <g transform="translate(0,38)">
   <rect x="{L_X}" y="{L_Y}" width="{L_W}" height="{L_H}" rx="14" fill="{p['bg0']}" fill-opacity="0.35" stroke="url(#borderGrad)" stroke-width="1" opacity="0.35"/>
   <rect x="{R_X}" y="{R_Y}" width="{R_W}" height="{R_H}" rx="14" fill="{p['bg0']}" fill-opacity="0.35" stroke="url(#borderGrad)" stroke-width="1" opacity="0.35"/>
-  <text x="30" y="24" class="panel-title">VISUAL.MAP</text>
-  <text x="524" y="24" class="panel-title">SYSTEM.INFO</text>
+  <text x="30" y="34" class="panel-title">VISUAL.MAP</text>
+  <text x="524" y="34" class="panel-title">SYSTEM.INFO</text>
 
   <g mask="url(#revealMask)">
   <text class="ascii" filter="url(#asciiGlow)">
