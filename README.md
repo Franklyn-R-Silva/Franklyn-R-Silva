@@ -10,9 +10,6 @@
   </picture>
 </a>
 
-<!-- the card is an <img>, so its "Status" line can't hold a link: it lives here -->
-[**7 systems in production** · devfrs.com/projetos](https://devfrs.com/projetos/)
-
 <!-- ─────────────────────  FLUTTER PACKAGES (extra pins: GitHub caps native pins at 6)  ───────────────────── -->
 
 ### [Flutter packages on pub.dev](https://pub.dev/publishers/devfrs.com/packages)
@@ -43,9 +40,3 @@
 </a>
 
 </div>
-
-### How I use AI
-
-- I use Claude Code to draft code, tests and docs.
-- I read and review every diff myself and run the tests before merging. Each PR says where I checked it by hand, or that I didn't.
-- Commits made with AI help keep their `Co-Authored-By: Claude` trailer, so it stays visible in the history.
