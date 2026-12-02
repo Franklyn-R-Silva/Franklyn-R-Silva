@@ -43,7 +43,7 @@ This overwrites `dark.svg` and `light.svg`. **Do not edit the `.svg` files by ha
 - **Dynamic data**: computed at build time from `datetime.today()` — `DATA["UptimeShort"]` (days since `CODING_SINCE`, shown in the header) and `SYNC` (date). **`CODING_SINCE` is a placeholder — set it to when Franklyn actually started coding.** These change daily, which is what the `refresh-card` CI job commits.
 - **Auto-fetched metrics (all at build time, all `None`-safe so the build never breaks offline)**:
   - `fetch_streak()` — scrapes total/current/longest streak from the `github-readme-streak-stats` SVG.
-  - `fetch_github()` — REST API: stars/forks/PRs/issues/followers/repos, top repos, last-push, account age, and top languages by code **bytes**. Honors `GH_PAT` (classic, scope `repo`) to include **private** repos; else `GITHUB_TOKEN` (public, higher limit) or unauthenticated. Per-repo language calls are capped to the 80 most-recently-pushed repos so PAT builds stay fast.
+  - `fetch_github()` — REST API: stars/forks/PRs/issues/followers/repos, top repos, last-push, account age, and top languages by code **bytes**. **Public repos only**, on purpose: a visitor must be able to check every number (with `GH_PAT` it used to sum private repos, 278 stars / 257 repos against ~45 / 40 public). It ignores `GH_PAT`; `GITHUB_TOKEN` only raises the rate limit. Per-repo language calls are capped to the 80 most-recently-pushed repos.
   - `fetch_wakatime()` — WakaTime coding hours per language; tries `all_time` first, falls back `last_year → 30d → 7d`; needs `WAKATIME_API_KEY`. Drives the LANGUAGES column (hours) when present, else GitHub languages (%).
   - `fetch_heatmap()` — contribution calendar via GraphQL (incl. private with a token) or the public jogruber REST fallback.
   - CI passes `GITHUB_TOKEN` / `GH_PAT` / `WAKATIME_API_KEY` to the `refresh-card` job; missing secrets simply omit that data.
@@ -61,5 +61,5 @@ The same workflow has a second job, **`refresh-card`**, which reinstalls Pillow,
 
 ## README notes
 
-- The README relies on external image services (`shields.io`, `github-readme-stats`, `github-readme-streak-stats`, `capsule-render`). Changes are visual — verify by previewing rendered Markdown.
+- The README's only external images are the pub.dev badges from `shields.io` (`github-readme-stats` was dropped: it answered 503 DEPLOYMENT_PAUSED). Check every image URL returns 200 with `curl` after a change, and preview the rendered Markdown.
 - Any `user=`/`username=` param in the stat/snake URLs must stay as `Franklyn-R-Silva`.

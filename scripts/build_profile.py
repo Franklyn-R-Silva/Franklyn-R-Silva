@@ -111,12 +111,12 @@ def fetch_streak(user):
     return {"total": total, "current": current, "longest": longest, "since": since}
 
 # ---- GitHub API metrics (stars, forks, PRs, issues, followers, top languages) ----
-# GH_PAT (classic, scope repo) -> includes PRIVATE repos. Else GITHUB_TOKEN (public,
-# higher rate limit) or unauthenticated. Languages by code bytes when authenticated.
+# PUBLIC repos only, so a visitor can check every number on the profile. GH_PAT is
+# deliberately not used here (it summed private repos: 278 stars / 257 repos).
+# GITHUB_TOKEN only raises the rate limit. Languages by code bytes when authenticated.
 def fetch_github(user):
     import urllib.request, json, collections
-    pat = os.environ.get("GH_PAT")
-    tok = pat or os.environ.get("GITHUB_TOKEN")
+    tok = os.environ.get("GITHUB_TOKEN")
     def api(path):
         h = {"User-Agent": "profile-card", "Accept": "application/vnd.github+json"}
         if tok:
@@ -127,17 +127,14 @@ def fetch_github(user):
         prof = api(f"/users/{user}")
         repos = []
         for pg in (1, 2, 3, 4):
-            if pat:   # authenticated as the user -> owned public + private repos
-                r = api(f"/user/repos?per_page=100&page={pg}&affiliation=owner&visibility=all")
-            else:
-                r = api(f"/users/{user}/repos?per_page=100&page={pg}&type=owner")
+            r = api(f"/users/{user}/repos?per_page=100&page={pg}&type=owner")
             repos += r
             if len(r) < 100:
                 break
-        own = [x for x in repos if not x.get("fork")]
+        own = [x for x in repos if not x.get("fork") and not x.get("private")]
         stars = sum(x.get("stargazers_count", 0) for x in own)
         forks = sum(x.get("forks_count", 0) for x in own)
-        # languages: by code bytes when authenticated (accurate, incl. private),
+        # languages: by code bytes when authenticated (accurate),
         # else by primary-language repo count (1 request, no per-repo calls).
         # Cap the per-repo calls to the most-recently-pushed repos to keep builds fast.
         by = collections.Counter()
@@ -156,7 +153,7 @@ def fetch_github(user):
                     by[x["language"]] += 1
         tot = sum(by.values()) or 1
         langs = [(l, round(b / tot * 100)) for l, b in by.most_common(5)]
-        repos_count = len(own) if pat else prof.get("public_repos")
+        repos_count = prof.get("public_repos")   # the count on the profile's Repositories tab
         # top repos by stars, most recent push, account age
         top = sorted((x for x in own if x["name"].lower() != user.lower()),   # skip this profile repo
                      key=lambda x: (x.get("stargazers_count", 0), x.get("pushed_at") or ""), reverse=True)[:3]
@@ -172,7 +169,7 @@ def fetch_github(user):
             prs = iss = None
         return dict(followers=prof.get("followers"), following=prof.get("following"),
                     repos=repos_count, stars=stars, forks=forks, prs=prs, issues=iss,
-                    langs=langs, private=bool(pat), top_repos=top_repos,
+                    langs=langs, top_repos=top_repos,
                     last_push=last_push, joined=joined, age=age)
     except Exception as e:
         print(f"fetch_github failed, metrics omitted: {e!r}", file=sys.stderr)

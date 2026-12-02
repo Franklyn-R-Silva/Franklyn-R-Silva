@@ -61,7 +61,7 @@ jobs:
         run: python scripts/build_profile.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}          # public metrics + higher rate limit
-          GH_PAT: ${{ secrets.GH_PAT }}                       # optional: includes PRIVATE repos
+          GH_PAT: ${{ secrets.GH_PAT }}                       # optional: heatmap only (repo numbers stay public)
           WAKATIME_API_KEY: ${{ secrets.WAKATIME_API_KEY }}   # optional: WakaTime coding hours
       - name: commit if the card changed
         run: |
