@@ -61,5 +61,5 @@ The same workflow has a second job, **`refresh-card`**, which reinstalls Pillow,
 
 ## README notes
 
-- The README's only external images are the pub.dev badges from `shields.io` (`github-readme-stats` was dropped: it answered 503 DEPLOYMENT_PAUSED). Check every image URL returns 200 with `curl` after a change, and preview the rendered Markdown.
+- The package cards are `github-readme-stats` pins (extra pins: GitHub caps native pins at 6). In Dec/2026 that service answered 503 DEPLOYMENT_PAUSED and the pins showed as broken images; the owner chose to keep them rather than switch to shields.io badges. Check the image URLs with `curl` after a change, and preview the rendered Markdown.
 - Any `user=`/`username=` param in the stat/snake URLs must stay as `Franklyn-R-Silva`.
