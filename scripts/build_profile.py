@@ -34,7 +34,7 @@ DATA = {
     "Status":   "7 systems in production",
     "Currently":"Contributing to supabase-flutter",
     "OpenSource":"4 pub.dev packages, all 160/160",
-    "OpenTo":   "Full-time · Contract · Remote/AL",
+    "OpenTo":   "Full-time/Contract/Freelance · Remote",
     "Lang":     "Dart, TypeScript, Kotlin, SQL",
     "Mobile":   "Flutter: Android, web and desktop",
     "Frontend": "Next.js, Angular, React, Astro",
