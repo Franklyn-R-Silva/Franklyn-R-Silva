@@ -733,6 +733,61 @@ def build_svg(theme, ascii_lines):
 </svg>
 '''
 
+# ---- package pin cards for the README ----
+# Drawn here because the public github-readme-stats instance answers 503 DEPLOYMENT_PAUSED.
+# Same look as its pin card (default / github_dark themes). A failed fetch keeps the old file.
+PINS = ["tidy_imports", "supabase_realtime_push", "mosaic_grid", "drawer_rail"]
+PIN_DIR = os.path.join(ROOT, "pins")
+PIN_THEMES = {
+    "light": dict(bg="#fffefe", border="#e4e2e2", title="#2f80ed", text="#434d58", icon="#586069"),
+    "dark":  dict(bg="#0d1117", border="#30363d", title="#58a6ff", text="#c3d1d9", icon="#1f6feb"),
+}
+LANG_COLORS = {"Dart": "#00B4AB", "Kotlin": "#A97BFF", "PLpgSQL": "#336790", "TypeScript": "#3178c6",
+               "JavaScript": "#f1e05a", "Python": "#3572A5", "Java": "#b07219"}
+ICON_REPO = "M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"
+ICON_STAR = "M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25zm0 2.445L6.615 5.5a.75.75 0 01-.564.41l-3.097.45 2.24 2.184a.75.75 0 01.216.664l-.528 3.084 2.769-1.456a.75.75 0 01.698 0l2.77 1.456-.53-3.084a.75.75 0 01.216-.664l2.24-2.183-3.096-.45a.75.75 0 01-.564-.41L8 2.694v.001z"
+ICON_FORK = "M5 3.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm0 2.122a2.25 2.25 0 10-1.5 0v.878A2.25 2.25 0 005.75 8.5h1.5v2.128a2.251 2.251 0 101.5 0V8.5h1.5a2.25 2.25 0 002.25-2.25v-.878a2.25 2.25 0 10-1.5 0v.878a.75.75 0 01-.75.75h-4.5A.75.75 0 015 6.25v-.878zm3.75 7.378a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm3-8.75a.75.75 0 100-1.5.75.75 0 000 1.5z"
+
+def pin_svg(repo, t):
+    import textwrap
+    name, lang = esc(repo["name"]), esc(repo.get("language") or "")
+    desc = textwrap.wrap(repo.get("description") or "", 52, max_lines=2, placeholder=" …")
+    lines = "".join(f'<text class="d" x="25" y="{61 + i * 18}">{esc(l)}</text>' for i, l in enumerate(desc))
+    def icon(x, path):
+        return f'<svg x="{x}" y="89" width="16" height="16" viewBox="0 0 16 16"><path fill="{t["icon"]}" d="{path}"/></svg>'
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-labelledby="t">
+<title id="t">{name}: {esc(repo.get("description") or "")}</title>
+<style>.h{{font:600 18px 'Segoe UI',Ubuntu,Sans-Serif;fill:{t["title"]}}}.d{{font:400 13px 'Segoe UI',Ubuntu,Sans-Serif;fill:{t["text"]}}}</style>
+<rect x="0.5" y="0.5" width="399" height="119" rx="4.5" fill="{t["bg"]}" stroke="{t["border"]}"/>
+<svg x="25" y="19" width="16" height="16" viewBox="0 0 16 16"><path fill="{t["icon"]}" d="{ICON_REPO}"/></svg>
+<text class="h" x="50" y="33">{name}</text>
+{lines}
+<circle cx="31" cy="97" r="6" fill="{LANG_COLORS.get(repo.get("language"), "#8b949e")}"/>
+<text class="d" x="43" y="102">{lang}</text>
+{icon(150, ICON_STAR)}<text class="d" x="172" y="102">{repo.get("stargazers_count", 0)}</text>
+{icon(215, ICON_FORK)}<text class="d" x="237" y="102">{repo.get("forks_count", 0)}</text>
+</svg>
+'''
+
+def write_pins(user="Franklyn-R-Silva"):
+    import urllib.request, json
+    tok = os.environ.get("GITHUB_TOKEN")
+    h = {"User-Agent": "profile-card", "Accept": "application/vnd.github+json"}
+    if tok:
+        h["Authorization"] = "Bearer " + tok
+    os.makedirs(PIN_DIR, exist_ok=True)
+    for name in PINS:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"https://api.github.com/repos/{user}/{name}", headers=h), timeout=30) as r:
+                repo = json.load(r)
+        except Exception as e:
+            print(f"pin {name} skipped, kept the old card: {e!r}", file=sys.stderr)
+            continue
+        for theme, t in PIN_THEMES.items():
+            with open(os.path.join(PIN_DIR, f"{name}-{theme}.svg"), "w", encoding="utf-8") as f:
+                f.write(pin_svg(repo, t))
+        print(f"wrote pins/{name}-{{dark,light}}.svg")
+
 def main():
     ascii_lines = gen_ascii()
     for theme in ("dark", "light"):
@@ -740,6 +795,7 @@ def main():
         with open(os.path.join(OUT_DIR, f"{theme}.svg"), "w", encoding="utf-8") as f:
             f.write(svg)
         print(f"wrote {theme}.svg  (ascii rows={len(ascii_lines)})")
+    write_pins()
 
 if __name__ == "__main__":
     main()

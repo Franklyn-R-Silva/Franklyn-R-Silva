@@ -16,26 +16,26 @@
 
 <a href="https://github.com/Franklyn-R-Silva/tidy_imports">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=tidy_imports&theme=github_dark">
-    <img alt="tidy_imports" src="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=tidy_imports">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Franklyn-R-Silva/Franklyn-R-Silva/main/pins/tidy_imports-dark.svg">
+    <img alt="tidy_imports" src="https://raw.githubusercontent.com/Franklyn-R-Silva/Franklyn-R-Silva/main/pins/tidy_imports-light.svg">
   </picture>
 </a>
 <a href="https://github.com/Franklyn-R-Silva/supabase_realtime_push">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=supabase_realtime_push&theme=github_dark">
-    <img alt="supabase_realtime_push" src="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=supabase_realtime_push">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Franklyn-R-Silva/Franklyn-R-Silva/main/pins/supabase_realtime_push-dark.svg">
+    <img alt="supabase_realtime_push" src="https://raw.githubusercontent.com/Franklyn-R-Silva/Franklyn-R-Silva/main/pins/supabase_realtime_push-light.svg">
   </picture>
 </a>
 <a href="https://github.com/Franklyn-R-Silva/mosaic_grid">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=mosaic_grid&theme=github_dark">
-    <img alt="mosaic_grid" src="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=mosaic_grid">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Franklyn-R-Silva/Franklyn-R-Silva/main/pins/mosaic_grid-dark.svg">
+    <img alt="mosaic_grid" src="https://raw.githubusercontent.com/Franklyn-R-Silva/Franklyn-R-Silva/main/pins/mosaic_grid-light.svg">
   </picture>
 </a>
 <a href="https://github.com/Franklyn-R-Silva/drawer_rail">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=drawer_rail&theme=github_dark">
-    <img alt="drawer_rail" src="https://github-readme-stats.vercel.app/api/pin/?username=Franklyn-R-Silva&repo=drawer_rail">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Franklyn-R-Silva/Franklyn-R-Silva/main/pins/drawer_rail-dark.svg">
+    <img alt="drawer_rail" src="https://raw.githubusercontent.com/Franklyn-R-Silva/Franklyn-R-Silva/main/pins/drawer_rail-light.svg">
   </picture>
 </a>
 

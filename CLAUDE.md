@@ -61,5 +61,5 @@ The same workflow has a second job, **`refresh-card`**, which reinstalls Pillow,
 
 ## README notes
 
-- The package cards are `github-readme-stats` pins (extra pins: GitHub caps native pins at 6). In Dec/2026 that service answered 503 DEPLOYMENT_PAUSED and the pins showed as broken images; the owner chose to keep them rather than switch to shields.io badges. Check the image URLs with `curl` after a change, and preview the rendered Markdown.
+- The package cards (extra pins: GitHub caps native pins at 6) are `pins/<repo>-{dark,light}.svg`, drawn by `write_pins()` in `scripts/build_profile.py` with the look of `github-readme-stats` pins. The public `github-readme-stats.vercel.app` answered 503 DEPLOYMENT_PAUSED in Dec/2026, and the owner prefers these cards to shields.io badges. To change which packages show, edit `PINS` and the README links. The daily `refresh-card` job regenerates and commits them; a failed fetch keeps the old card.
 - Any `user=`/`username=` param in the stat/snake URLs must stay as `Franklyn-R-Silva`.
