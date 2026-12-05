@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="400" height="120" viewBox="0 0 400 120" role="img" aria-labelledby="t">
-<title id="t">drawer_rail: Collapsible, themeable Flutter side navigation drawer: a full-width panel that collapses to an icon rail, with search, sections, badges, expandable groups and flyouts.</title>
+<title id="t">drawer_rail: Collapsible, themeable Flutter side navigation drawer: a full-width panel that collapses to an icon rail, with search, sections, badges, expandable groups and flyouts. https://pub.dev/packages/drawer_rail</title>
 <style>.h{font:600 18px 'Segoe UI',Ubuntu,Sans-Serif;fill:#58a6ff}.d{font:400 13px 'Segoe UI',Ubuntu,Sans-Serif;fill:#c3d1d9}</style>
 <rect x="0.5" y="0.5" width="399" height="119" rx="4.5" fill="#0d1117" stroke="#30363d"/>
 <svg x="25" y="19" width="16" height="16" viewBox="0 0 16 16"><path fill="#1f6feb" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/></svg>
