@@ -39,4 +39,8 @@
   </picture>
 </a>
 
+<!-- ─────────────────────  OPEN SOURCE ACHIEVEMENTS (Vaunt)  ───────────────────── -->
+
+<p><a href="https://community.vaunt.dev/board/Franklyn-R-Silva/achievements"><img src="https://api.vaunt.dev/v1/github/entities/Franklyn-R-Silva/achievements/8d50131a-5390-4930-bf76-358636f52f0b?format=svg&style=raw" width="300"/></a></p>
+
 </div>
