@@ -41,6 +41,7 @@
 
 <!-- ─────────────────────  OPEN SOURCE ACHIEVEMENTS (Vaunt)  ───────────────────── -->
 
-<p><a href="https://community.vaunt.dev/board/Franklyn-R-Silva/achievements"><img src="https://api.vaunt.dev/v1/github/entities/Franklyn-R-Silva/achievements/8d50131a-5390-4930-bf76-358636f52f0b?format=svg&style=raw" width="300"/></a></p>
+<!-- the Vaunt SVG is a 1000px strip that left-aligns its badges, so the icon goes in directly -->
+<a href="https://community.vaunt.dev/board/Franklyn-R-Silva/achievements"><img src="https://serverpod.dev/badges/pr-1.webp" alt="Nebula Novice: first merged pull request in Serverpod" title="Nebula Novice: first merged pull request in Serverpod" width="80"></a>
 
 </div>
