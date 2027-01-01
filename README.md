@@ -45,3 +45,4 @@
 <!-- <a href="https://community.vaunt.dev/board/Franklyn-R-Silva/achievements"><img src="https://serverpod.dev/badges/pr-1.webp" alt="Nebula Novice: first merged pull request in Serverpod" title="Nebula Novice: first merged pull request in Serverpod" width="80"></a> -->
 
 </div>
+
